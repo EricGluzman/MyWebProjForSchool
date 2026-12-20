@@ -1,0 +1,13 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Sans", pad=0.3, bgcolor=white, nodesep=0.35, ranksep=0.35];
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=10, fillcolor="#DEEAF6", color="#1F4E79", width=3.2];
+  edge [fontname="Liberation Sans", fontsize=9, color="#404040"];
+  u [label="1. User types a question in the chat\n\"Family SUV, 7 seats, 10-15 Aug, under 400 a day\"", fillcolor="#F2F2F2", color="#7F7F7F"];
+  s [label="2. agent-chat.js → POST /api/agent/chat (fetch)"];
+  g [label="3. CarZoneAgent sends the message + tool list to Gemini", fillcolor="#EDE2F6", color="#7030A0"];
+  d [label="4. Gemini answers: functionCall?", shape=diamond, width=2.6, fillcolor="#FFF2CC", color="#BF9000"];
+  t [label="5. Run the C# tool, e.g. search_cars(type=SUV, seats=7, max=400)\n→ CarService queries SQL Server"];
+  r [label="6. Send the tool result back to Gemini\n(max 5 rounds)", fillcolor="#EDE2F6", color="#7030A0"];
+  a [label="7. Final answer + car IDs → JSON to the browser\nJS shows text and car cards with links", fillcolor="#E2EFDA", color="#548235"];
+  u -> s -> g -> d; d -> t [label=" yes"]; t -> r; r -> d; d -> a [label=" no (text)"];
+}

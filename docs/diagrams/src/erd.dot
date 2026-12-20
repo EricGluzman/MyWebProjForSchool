@@ -1,0 +1,96 @@
+digraph ERD {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=1.2, fontname="Liberation Sans", bgcolor="white", pad=0.3];
+  node  [shape=plain, fontname="Liberation Sans", fontsize=11];
+  edge  [fontname="Liberation Sans", fontsize=10, color="#555555", arrowhead=crow, arrowtail=none, dir=both, penwidth=1.3, labelfontsize=12, labelfontcolor="#C00000"];
+
+  Brands [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>Brands</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> BrandId</td></tr>
+    <tr><td align="left">Name</td></tr>
+    <tr><td align="left">Country</td></tr>
+    <tr><td align="left">LogoUrl</td></tr></table>>];
+
+  CarModels [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>CarModels</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> ModelId</td></tr>
+    <tr><td align="left" port="brand"><b>FK</b> BrandId</td></tr>
+    <tr><td align="left">Name</td></tr>
+    <tr><td align="left">CarType</td></tr>
+    <tr><td align="left">Seats</td></tr></table>>];
+
+  Features [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>Features</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> FeatureId</td></tr>
+    <tr><td align="left">Name</td></tr></table>>];
+
+  Users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>Users</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> UserId</td></tr>
+    <tr><td align="left">FullName</td></tr>
+    <tr><td align="left">Email (unique)</td></tr>
+    <tr><td align="left">PasswordHash</td></tr>
+    <tr><td align="left">Phone</td></tr>
+    <tr><td align="left">DateOfBirth</td></tr>
+    <tr><td align="left">Role</td></tr>
+    <tr><td align="left">CreatedAt</td></tr></table>>];
+
+  Cars [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#C55A11"><font color="white"><b>Cars</b> (RentalCar / SaleCar)</font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> CarId</td></tr>
+    <tr><td align="left" port="model"><b>FK</b> ModelId</td></tr>
+    <tr><td align="left">ListingType (discriminator)</td></tr>
+    <tr><td align="left">Year, Color</td></tr>
+    <tr><td align="left">FuelType, Transmission</td></tr>
+    <tr><td align="left">Mileage</td></tr>
+    <tr><td align="left">LicensePlate (unique)</td></tr>
+    <tr><td align="left">IsAvailable</td></tr>
+    <tr><td align="left">DailyPrice (rental only)</td></tr>
+    <tr><td align="left">SalePrice, IsSold (sale only)</td></tr>
+    <tr><td align="left">Description, CreatedAt</td></tr></table>>];
+
+  CarImages [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#1F4E79"><font color="white"><b>CarImages</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> ImageId</td></tr>
+    <tr><td align="left" port="car"><b>FK</b> CarId</td></tr>
+    <tr><td align="left">Url</td></tr>
+    <tr><td align="left">IsMain</td></tr>
+    <tr><td align="left">UploadedAt</td></tr></table>>];
+
+  CarFeatures [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#548235"><font color="white"><b>CarFeatures</b> (junction)</font></td></tr>
+    <tr><td align="left" port="car"><b>PK, FK</b> CarId</td></tr>
+    <tr><td align="left" port="feat"><b>PK, FK</b> FeatureId</td></tr></table>>];
+
+  Rentals [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#7030A0"><font color="white"><b>Rentals</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> RentalId</td></tr>
+    <tr><td align="left" port="user"><b>FK</b> UserId</td></tr>
+    <tr><td align="left" port="car"><b>FK</b> CarId</td></tr>
+    <tr><td align="left">StartDate, EndDate</td></tr>
+    <tr><td align="left">TotalPrice</td></tr>
+    <tr><td align="left">Status</td></tr>
+    <tr><td align="left">CreatedAt</td></tr></table>>];
+
+  PurchaseRequests [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+    <tr><td bgcolor="#7030A0"><font color="white"><b>PurchaseRequests</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> RequestId</td></tr>
+    <tr><td align="left" port="user"><b>FK</b> UserId</td></tr>
+    <tr><td align="left" port="car"><b>FK</b> CarId</td></tr>
+    <tr><td align="left">TotalPrice</td></tr>
+    <tr><td align="left">Notes</td></tr>
+    <tr><td align="left">Status</td></tr>
+    <tr><td align="left">CreatedAt</td></tr></table>>];
+
+  Brands:pk -> CarModels:brand [taillabel="1", headlabel="N"];
+  CarModels:pk -> Cars:model [taillabel="1", headlabel="N"];
+  Cars:pk -> CarImages:car [taillabel="1", headlabel="N"];
+  Cars:pk -> CarFeatures:car [taillabel="1", headlabel="N"];
+  Features:pk -> CarFeatures:feat [taillabel="1", headlabel="N"];
+  Cars:pk -> Rentals:car [taillabel="1", headlabel="N"];
+  Cars:pk -> PurchaseRequests:car [taillabel="1", headlabel="N"];
+  Users:pk -> Rentals:user [taillabel="1", headlabel="N"];
+  Users:pk -> PurchaseRequests:user [taillabel="1", headlabel="N"];
+
+  {rank=same; Brands; Features; Users}
+  {rank=same; CarImages; CarFeatures; Rentals; PurchaseRequests}
+}

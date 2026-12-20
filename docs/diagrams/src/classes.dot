@@ -1,0 +1,41 @@
+digraph C {
+  graph [rankdir=BT, fontname="Liberation Sans", nodesep=0.5, ranksep=0.7, pad=0.3, bgcolor=white];
+  node [shape=plain, fontname="Liberation Sans", fontsize=10];
+  edge [arrowhead=onormal, color="#404040"];
+
+  Car [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#C55A11"><font color="white"><b><i>Car</i></b> «abstract»</font></td></tr>
+   <tr><td align="left">+ CarId : int<br align="left"/>+ ModelId : int<br align="left"/>+ Year : int<br align="left"/>+ Color, LicensePlate : string<br align="left"/>+ FuelType, Transmission : enum<br align="left"/>+ Mileage : int<br align="left"/>+ IsAvailable : bool<br align="left"/>+ Model : CarModel<br align="left"/>+ Images : List&lt;CarImage&gt;<br align="left"/></td></tr>
+   <tr><td align="left">+ <i>GetPriceLabel() : string</i><br align="left"/>+ <i>CanBeOrdered() : bool</i><br align="left"/>+ GetTitle() : string<br align="left"/></td></tr></table>>];
+  RentalCar [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#1F4E79"><font color="white"><b>RentalCar</b></font></td></tr>
+   <tr><td align="left">+ DailyPrice : decimal<br align="left"/>+ Rentals : List&lt;Rental&gt;<br align="left"/></td></tr>
+   <tr><td align="left">+ CalculatePrice(start, end) : decimal<br align="left"/>+ GetPriceLabel() : string<br align="left"/>+ CanBeOrdered() : bool<br align="left"/></td></tr></table>>];
+  SaleCar [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#1F4E79"><font color="white"><b>SaleCar</b></font></td></tr>
+   <tr><td align="left">+ SalePrice : decimal<br align="left"/>+ IsSold : bool<br align="left"/></td></tr>
+   <tr><td align="left">+ GetPriceLabel() : string<br align="left"/>+ CanBeOrdered() : bool<br align="left"/></td></tr></table>>];
+
+  Order [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#7030A0"><font color="white"><b><i>OrderBase</i></b> «abstract»</font></td></tr>
+   <tr><td align="left">+ UserId, CarId : int<br align="left"/>+ TotalPrice : decimal<br align="left"/>+ Status : OrderStatus<br align="left"/>+ CreatedAt : DateTime<br align="left"/></td></tr>
+   <tr><td align="left">+ <i>CanBeCancelled() : bool</i><br align="left"/>+ Approve() / Reject()<br align="left"/></td></tr></table>>];
+  Rental [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#7030A0"><font color="white"><b>Rental</b></font></td></tr>
+   <tr><td align="left">+ RentalId : int<br align="left"/>+ StartDate, EndDate : DateTime<br align="left"/></td></tr>
+   <tr><td align="left">+ Days : int<br align="left"/>+ CanBeCancelled() : bool<br align="left"/>+ MarkReturned()<br align="left"/>+ OverlapsWith(start, end) : bool<br align="left"/></td></tr></table>>];
+  Purchase [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#7030A0"><font color="white"><b>PurchaseRequest</b></font></td></tr>
+   <tr><td align="left">+ RequestId : int<br align="left"/>+ Notes : string<br align="left"/></td></tr>
+   <tr><td align="left">+ CanBeCancelled() : bool<br align="left"/></td></tr></table>>];
+
+  User [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#404040"><font color="white"><b>User</b></font></td></tr>
+   <tr><td align="left">+ UserId : int<br align="left"/>+ FullName, Email, Phone : string<br align="left"/>+ PasswordHash : string<br align="left"/>+ DateOfBirth : DateTime<br align="left"/>+ Role : UserRole<br align="left"/></td></tr>
+   <tr><td align="left">+ GetAge() : int<br align="left"/>+ IsAdmin() : bool<br align="left"/></td></tr></table>>];
+
+  RentalCar -> Car; SaleCar -> Car;
+  Rental -> Order; Purchase -> Order;
+  Order -> User [arrowhead=vee, style=dashed, label=" places", fontname="Liberation Sans", fontsize=9];
+  Order -> Car [arrowhead=vee, style=dashed, label=" for", fontname="Liberation Sans", fontsize=9];
+}

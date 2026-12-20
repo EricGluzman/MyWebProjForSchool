@@ -1,0 +1,20 @@
+digraph S {
+  graph [rankdir=RL, fontname="Liberation Sans", nodesep=0.25, ranksep=0.9, pad=0.3, bgcolor=white];
+  node [shape=box, fontname="Liberation Sans", fontsize=10, style="filled", fillcolor="#DEEAF6", color="#1F4E79"];
+  edge [color="#404040", fontname="Liberation Sans", fontsize=9];
+  { node [fillcolor="#FFF2CC", color="#BF9000", style="filled,dashed"];
+    IRepo [label="«interface»\nIRepository<T>"]; ICar [label="«interface»\nICarService"]; IRent [label="«interface»\nIRentalService"];
+    IPur [label="«interface»\nIPurchaseService"]; IStat [label="«interface»\nIStatisticsService"]; IImg [label="«interface»\nIImageStorage"]; IAgent [label="«interface»\nIAgentService"]; IAuth [label="«interface»\nIAuthService"]; }
+  Repo [label="Repository<T>\n(generic, T : class)"];
+  CarS [label="CarService"]; RentS [label="RentalService"]; PurS [label="PurchaseService"]; StatS [label="StatisticsService"]; AuthS [label="AuthService"];
+  Fire [label="FirebaseImageStorage"]; Local [label="LocalImageStorage"];
+  Agent [label="CarZoneAgent"]; Tools [label="AgentTools\nDictionary<string, Func<...>>"]; Gem [label="GeminiClient\n(HttpClient)"];
+  Repo -> IRepo [arrowhead=onormal, style=dashed];
+  CarS -> ICar [arrowhead=onormal, style=dashed]; RentS -> IRent [arrowhead=onormal, style=dashed]; PurS -> IPur [arrowhead=onormal, style=dashed];
+  StatS -> IStat [arrowhead=onormal, style=dashed]; AuthS -> IAuth [arrowhead=onormal, style=dashed];
+  Fire -> IImg [arrowhead=onormal, style=dashed]; Local -> IImg [arrowhead=onormal, style=dashed];
+  Agent -> IAgent [arrowhead=onormal, style=dashed];
+  CarS -> IRepo [arrowhead=vee, label=" uses", fontsize=9]; RentS -> IRepo [arrowhead=vee]; PurS -> IRepo [arrowhead=vee];
+  Agent -> Tools [arrowhead=diamond, dir=back, arrowtail=diamond]; Agent -> Gem [arrowhead=vee, label=" uses", fontsize=9];
+  Tools -> ICar [arrowhead=vee, label=" calls", fontsize=9]; Tools -> IRent [arrowhead=vee];
+}

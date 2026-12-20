@@ -1,0 +1,18 @@
+digraph F {
+  graph [rankdir=LR, fontname="Liberation Sans", nodesep=0.3, ranksep=0.55, pad=0.3, bgcolor=white];
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=10];
+  edge [color="#404040", fontname="Liberation Sans", fontsize=9];
+  subgraph cluster_g { label=<<b>Everyone (Guest)</b>>; style="rounded"; color="#7F7F7F";
+    node [fillcolor="#F2F2F2", color="#7F7F7F"];
+    Home [label="Home\n(featured cars)"]; Cat [label="Cars catalog\n(search / filter)"]; Det [label="Car details"];
+    Contact [label="Contact"]; Login [label="Login"]; Reg [label="Register"]; Chat [label="AI Assistant\n(chat window)"]; }
+  subgraph cluster_c { label=<<b>Customer</b>>; style="rounded"; color="#1F4E79";
+    node [fillcolor="#DEEAF6", color="#1F4E79"];
+    RentF [label="Rental request\n(dates + price)"]; BuyF [label="Purchase request"]; My [label="My rentals &\nmy purchases"]; }
+  subgraph cluster_a { label=<<b>Admin</b>>; style="rounded"; color="#C55A11";
+    node [fillcolor="#FBE5D6", color="#C55A11"];
+    Dash [label="Dashboard\n(statistics)"]; ACars [label="Manage cars"]; AForm [label="Car form\n+ photo upload"]; ARent [label="Rental requests"]; APur [label="Purchase requests"]; }
+  Home -> Cat -> Det; Home -> Contact; Home -> Login; Login -> Reg; Home -> Chat; Chat -> Det [label="link to car"];
+  Det -> RentF [label="rental car"]; Det -> BuyF [label="sale car"]; RentF -> My; BuyF -> My;
+  Login -> Dash [label="if Admin"]; Dash -> ACars -> AForm; Dash -> ARent; Dash -> APur;
+}

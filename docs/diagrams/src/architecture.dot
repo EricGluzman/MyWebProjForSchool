@@ -1,0 +1,36 @@
+digraph A {
+  graph [rankdir=TB, fontname="Liberation Sans", nodesep=0.5, ranksep=0.55, pad=0.3, bgcolor=white, compound=true];
+  node [fontname="Liberation Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#DEEAF6", color="#1F4E79"];
+  edge [fontname="Liberation Sans", fontsize=10, color="#404040"];
+
+  subgraph cluster_client { label=<<b>Client (Browser)</b>>; style="rounded,filled"; fillcolor="#F2F2F2"; color="#7F7F7F";
+    views [label="Razor Views (HTML)\n+ Bootstrap 5"];
+    js [label="JavaScript\nevents + fetch (async/await)"];
+  }
+  subgraph cluster_server { label=<<b>Server: ASP.NET Core (C#)</b>>; style="rounded,filled"; fillcolor="#FBE5D6"; color="#C55A11";
+    subgraph cluster_pl { label="Presentation layer"; style="rounded"; color="#C55A11";
+      mvc [label="MVC Controllers\n(return pages)"];
+      api [label="API Controllers\n(Web Service, JSON)"];
+    }
+    subgraph cluster_bl { label="Business logic layer"; style="rounded"; color="#C55A11";
+      svc [label="Services\nCarService, RentalService,\nPurchaseService, StatsService"];
+      agent [label="AI Agent\nCarZoneAgent + AgentTools"];
+      stor [label="IImageStorage\nFirebase / Local"];
+    }
+    subgraph cluster_dal { label="Data access layer"; style="rounded"; color="#C55A11";
+      repo [label="Repository<T>\n+ CarZoneDbContext (EF Core)"];
+    }
+  }
+  db [label="SQL Server\n9 tables + 1 view", shape=cylinder, fillcolor="#E2EFDA", color="#548235"];
+  gem [label="Google Gemini API\n(LLM, function calling)", fillcolor="#EDE2F6", color="#7030A0"];
+  fb [label="Firebase Storage\n(car photos)", fillcolor="#FFF2CC", color="#BF9000"];
+
+  views -> mvc [label="HTTP GET/POST"];
+  js -> api [label="fetch → JSON"];
+  mvc -> svc; api -> svc; api -> agent; api -> stor;
+  agent -> svc [label="tools call\nservices"];
+  svc -> repo;
+  repo -> db [label="async LINQ\n→ SQL"];
+  agent -> gem [label="HTTPS\n(API key on server)"];
+  stor -> fb [label="upload"];
+}

@@ -1,0 +1,13 @@
+digraph R {
+  graph [rankdir=LR, fontname="Liberation Sans", pad=0.3, bgcolor=white, nodesep=0.4];
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=11, fillcolor="#DEEAF6", color="#1F4E79"];
+  edge [fontname="Liberation Sans", fontsize=9, color="#404040"];
+  start [shape=circle, label="", width=0.2, style=filled, fillcolor=black];
+  Pending; Approved [fillcolor="#E2EFDA", color="#548235"]; Rejected [fillcolor="#F8CBAD", color="#C00000"];
+  Cancelled [fillcolor="#F2F2F2", color="#7F7F7F"]; Returned [fillcolor="#E2EFDA", color="#548235"];
+  start -> Pending [label="customer sends\nrequest"];
+  Pending -> Approved [label="admin approves"];
+  Pending -> Rejected [label="admin rejects"];
+  Pending -> Cancelled [label="customer cancels"];
+  Approved -> Returned [label="admin marks\nreturned"];
+}
