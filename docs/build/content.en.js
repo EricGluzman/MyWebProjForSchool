@@ -139,7 +139,7 @@ module.exports = {
     // ------------------------------------------------------------------
     h1("5. Technologies"),
     tbl([24, 36, 40], ["Technology", "Used for", "Why"], [
-      ["C# + ASP.NET Core (.NET 8 or 10, as in class)", "The server: MVC pages and the Web API", "Stateless, async, the technology the rubric names for this track."],
+      ["C# + ASP.NET Core (.NET 10, LTS)", "The server: MVC pages and the Web API", "Stateless, async, the technology the rubric names for this track. .NET 8 support ended in November 2026, so we use .NET 10."],
       ["Entity Framework Core", "Data access: LINQ → SQL, migrations", "Taught in class; parameterized queries protect from SQL injection."],
       ["SQL Server (LocalDB)", "The database", "Relational, supports keys, joins and views."],
       ["Razor views + Bootstrap 5", "The user interface", "Ready-made, responsive components (cards, navbar, modals, forms)."],
@@ -148,7 +148,7 @@ module.exports = {
       ["Google Gemini API", "The AI assistant (function calling)", "Has a free tier; supports tools/function calling."],
       ["Firebase Storage", "Storing car photos", "The external service chosen in class (not used as the database)."],
       ["Git + GitHub + GitHub Projects", "Version control and task board", "Backup, history of the work, task tracking."],
-      ["Visual Studio 2022 (or newer)", "Development environment", "The class standard."],
+      ["Visual Studio 2026", "Development environment", "Supports .NET 10."],
     ]),
 
     // ------------------------------------------------------------------
@@ -351,7 +351,7 @@ module.exports = {
     // ------------------------------------------------------------------
     h1("9. The Web Service (API)"),
     p("All endpoints return JSON and use DTO classes, not the database classes directly. A DTO sends only the fields the screen needs and hides fields like PasswordHash. All actions are `async`."),
-    tbl([10, 34, 14, 42], ["Method", "Route", "Who", "What it does"], [
+    tbl([12, 34, 13, 41], ["Method", "Route", "Who", "What it does"], [
       ["GET", "/api/cars?brandId&carType&listing&minPrice&maxPrice&search&sort", "All", "List of cars for the catalog (List<CarListItemDto>) with filters (features 1, 3)."],
       ["GET", "/api/cars/{id}", "All", "Full details of one car (CarDetailsDto) (feature 2)."],
       ["POST", "/api/cars", "Admin", "Add a car (CarUpsertDto) → 201 Created."],
@@ -562,7 +562,7 @@ module.exports = {
     // ------------------------------------------------------------------
     h1("12. Extensions and the AI agent"),
     p("For 2026–2027 (תשפ\"ז) every student needs **3 extensions**: three topics from section 8 (option 1), or at least two from section 8 **and** two from section 9 (option 2). CarZone uses **option 2** and has backups, so it is safe even if one extension fails."),
-    tbl([10, 26, 64], ["Section", "Extension", "Where it is in CarZone"], [
+    tbl([14, 26, 60], ["Section", "Extension", "Where it is in CarZone"], [
       ["7 → 8", "AI agent (path 3)", "CarZone Assistant: understands natural language, calls C# functions in the system, answers with real data (12.1)."],
       ["8", "File transfer between client and server", "The admin uploads photos from the browser to the server (multipart/form-data); the server checks them and saves them; the browser shows them (12.2)."],
       ["9", "Validation classes", "Six classes that inherit from ValidationAttribute (8.3)."],

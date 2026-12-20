@@ -7,7 +7,7 @@ const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
   AlignmentType, LevelFormat, WidthType, BorderStyle, ShadingType, PageBreak,
   Header, Footer, PageNumber, Bookmark, InternalHyperlink, HeadingLevel,
-  TableLayoutType, VerticalAlign,
+  TableLayoutType, VerticalAlign, LineRuleType,
 } = require("docx");
 
 const [, , contentPath, outPath] = process.argv;
@@ -78,12 +78,14 @@ function runs(text, base = {}) {
   return result;
 }
 
-const align = RTL ? AlignmentType.RIGHT : AlignmentType.LEFT;
+// RTL paragraphs get no explicit alignment: they then align to their start (the right side)
+// in both Word and LibreOffice. An explicit "right" is read differently by the two programs.
+const align = RTL ? undefined : AlignmentType.LEFT;
 function para(text, opts = {}) {
   return new Paragraph({
     bidirectional: RTL,
     alignment: opts.alignment || align,
-    spacing: { after: opts.after ?? 120, before: opts.before ?? 0, line: 276 },
+    spacing: { after: opts.after ?? 120, before: opts.before ?? 0, line: 276, lineRule: LineRuleType.AUTO },
     keepNext: opts.keepNext,
     children: runs(text, opts.run || {}),
     ...(opts.extra || {}),
@@ -94,14 +96,14 @@ function para(text, opts = {}) {
 let bookmarkCount = 0;
 const tocEntries = [];
 
-function heading(level, text) {
+function heading(level, text, pageBreakBefore = false) {
   const id = "sec" + (++bookmarkCount);
   if (level === 1) tocEntries.push({ id, text });
   const hl = level === 1 ? HeadingLevel.HEADING_1 : level === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3;
   const children = level === 1
     ? [new Bookmark({ id, children: runs(text) })]
     : runs(text);
-  return new Paragraph({ heading: hl, bidirectional: RTL, alignment: align, children });
+  return new Paragraph({ heading: hl, bidirectional: RTL, alignment: align, pageBreakBefore, children });
 }
 
 function bulletList(items, ref, level = 0) {
@@ -111,7 +113,7 @@ function bulletList(items, ref, level = 0) {
     out.push(new Paragraph({
       bidirectional: RTL, alignment: align,
       numbering: { reference: ref, level },
-      spacing: { after: 60, line: 276 },
+      spacing: { after: 60, line: 276, lineRule: LineRuleType.AUTO },
       children: runs(text),
     }));
     if (sub) out.push(...bulletList(sub, ref, level + 1));
@@ -139,7 +141,7 @@ function table(block) {
       return new Paragraph({
         bidirectional: RTL && !ltr,
         alignment: ltr ? AlignmentType.LEFT : (block.center && block.center.includes(i) ? AlignmentType.CENTER : align),
-        spacing: { after: 0, line: 252 },
+        spacing: { after: 0, line: 252, lineRule: LineRuleType.AUTO },
         children: ltr
           ? [new TextRun({ text: line.replace(/`/g, ""), font: MONO, size: 18, rightToLeft: false })]
           : runs(line, isHead ? { bold: true, color: "FFFFFF", size: 20 } : { size: 20 }),
@@ -170,7 +172,7 @@ function codeBlock(block) {
       ...(i === lines.length - 1 ? { bottom: { style: BorderStyle.SINGLE, size: 2, color: "F3F3F3", space: 2 } } : {}),
     },
     indent: { left: 120 },
-    spacing: { after: i === lines.length - 1 ? 160 : 0, line: 240 },
+    spacing: { after: i === lines.length - 1 ? 160 : 0, line: 240, lineRule: LineRuleType.AUTO },
     keepLines: true,
     keepNext: i < lines.length - 1 && lines.length < 25,
     children: [new TextRun({ text: line === "" ? " " : line, font: MONO, size: 17, rightToLeft: false })],
@@ -186,7 +188,7 @@ function note(block) {
     shading: { fill, type: ShadingType.CLEAR, color: "auto" },
     border: { [side]: { style: BorderStyle.SINGLE, size: 24, color: line, space: 8 } },
     indent: { [side]: 160 },
-    spacing: { before: first ? 80 : 0, after: last ? 200 : 40, line: 276 },
+    spacing: { before: first ? 80 : 0, after: last ? 200 : 40, line: 276, lineRule: LineRuleType.AUTO },
     keepNext: !last,
     children,
   });
@@ -223,9 +225,8 @@ function render(blocks) {
   for (const b of blocks) {
     switch (b.t) {
       case "h1":
-        if (!firstH1) out.push(new Paragraph({ children: [new PageBreak()] }));
-        firstH1 = false;
-        out.push(heading(1, b.text)); break;
+        out.push(heading(1, b.text, !firstH1));
+        firstH1 = false; break;
       case "h2": out.push(heading(2, b.text)); break;
       case "h3": out.push(heading(3, b.text)); break;
       case "p": out.push(para(b.text, b)); break;
@@ -275,7 +276,7 @@ const body = render(content.blocks); // fills tocEntries
 const numberingLevels = (fmt) => [0, 1, 2].map((level) => ({
   level, format: fmt === "bullet" ? LevelFormat.BULLET : LevelFormat.DECIMAL,
   text: fmt === "bullet" ? ["•", "◦", "▪"][level] : `%${level + 1}.`,
-  alignment: RTL ? AlignmentType.RIGHT : AlignmentType.LEFT,
+  alignment: AlignmentType.LEFT,
   style: { paragraph: { indent: { left: 500 + level * 400, hanging: 300 } } },
 }));
 
@@ -306,7 +307,7 @@ const doc = new Document({
   sections: [{
     properties: { page: { size: { width: PAGE_W, height: PAGE_H }, margin: { top: MARGIN, bottom: MARGIN, left: MARGIN, right: MARGIN } }, titlePage: true },
     headers: {
-      default: new Header({ children: [new Paragraph({ bidirectional: RTL, alignment: RTL ? AlignmentType.LEFT : AlignmentType.RIGHT,
+      default: new Header({ children: [new Paragraph({ bidirectional: RTL, alignment: RTL ? undefined : AlignmentType.RIGHT,
         children: runs(content.meta.header, { size: 18, color: "7F7F7F" }) })] }),
       first: new Header({ children: [] }),
     },
