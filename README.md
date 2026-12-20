@@ -2,11 +2,11 @@
 
 A car rental and car selling website for many brands. School final project (Software Engineering, 5 units, Web Services track).
 
-Built with ASP.NET Core MVC (.NET 10), Entity Framework Core and SQL Server (LocalDB).
+Built with ASP.NET Core MVC (.NET 9), Entity Framework Core and SQL Server (LocalDB).
 
-## How to run (Windows, Visual Studio 2026)
+## How to run (Windows, Visual Studio 2022)
 
-1. Open `CarZone.slnx` in Visual Studio 2026 (with the "ASP.NET and web development" workload).
+1. Open `CarZone.sln` in Visual Studio 2022, version 17.12 or newer (with the "ASP.NET and web development" workload and the .NET 9 SDK).
 2. Press **F5**.
    On the first run the site creates the database `CarZoneDb` in SQL Server LocalDB by itself (from the migrations)
    and fills it with demo cars and users.

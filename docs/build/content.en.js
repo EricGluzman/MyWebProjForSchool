@@ -139,7 +139,7 @@ module.exports = {
     // ------------------------------------------------------------------
     h1("5. Technologies"),
     tbl([24, 36, 40], ["Technology", "Used for", "Why"], [
-      ["C# + ASP.NET Core (.NET 10, LTS)", "The server: MVC pages and the Web API", "Stateless, async, the technology the rubric names for this track. .NET 8 support ended in November 2026, so we use .NET 10."],
+      ["C# + ASP.NET Core (.NET 9)", "The server: MVC pages and the Web API", "Stateless, async, the technology the rubric names for this track. .NET 9 is the version installed on the development computer. Microsoft support for .NET 9 ended in November 2026; moving to .NET 10 (LTS) later means changing one line in CarZone.csproj."],
       ["Entity Framework Core", "Data access: LINQ → SQL, migrations", "Taught in class; parameterized queries protect from SQL injection."],
       ["SQL Server (LocalDB)", "The database", "Relational, supports keys, joins and views."],
       ["Razor views + Bootstrap 5", "The user interface", "Ready-made, responsive components (cards, navbar, modals, forms)."],
@@ -148,7 +148,7 @@ module.exports = {
       ["Google Gemini API", "The AI assistant (function calling)", "Has a free tier; supports tools/function calling."],
       ["Firebase Storage", "Storing car photos", "The external service chosen in class (not used as the database)."],
       ["Git + GitHub + GitHub Projects", "Version control and task board", "Backup, history of the work, task tracking."],
-      ["Visual Studio 2026", "Development environment", "Supports .NET 10."],
+      ["Visual Studio 2022 (17.12 or newer)", "Development environment", "Supports .NET 9."],
     ]),
 
     // ------------------------------------------------------------------
