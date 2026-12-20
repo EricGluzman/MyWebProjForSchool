@@ -1,0 +1,26 @@
+@model CarZone.Models.Car
+@* One car card. Used by the catalog (and later by the home page).
+   Model.GetPriceLabel() runs the RentalCar or SaleCar version - polymorphism. *@
+@{
+    bool forRent = Model.GetListingType() == CarZone.Models.ListingType.Rental;
+}
+<div class="card h-100 car-card shadow-sm">
+    <img src="@Model.GetMainImageUrl()" class="card-img-top" alt="@Model.GetTitle()" />
+    <div class="card-body d-flex flex-column">
+        <div class="mb-2">
+            @if (forRent)
+            {
+                <span class="badge bg-info text-dark">For rent</span>
+            }
+            else
+            {
+                <span class="badge bg-success">For sale</span>
+            }
+            <span class="badge bg-light text-dark border">@Model.Model.CarType</span>
+        </div>
+        <h5 class="card-title">@Model.GetTitle()</h5>
+        <p class="card-text text-muted small mb-2">@Model.FuelType · @Model.Transmission · @Model.Mileage.ToString("N0") km</p>
+        <p class="price fs-5 fw-bold mt-auto mb-3">@Model.GetPriceLabel()</p>
+        <a class="btn btn-outline-primary" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.CarId">View details</a>
+    </div>
+</div>

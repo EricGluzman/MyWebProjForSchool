@@ -1,0 +1,10 @@
+namespace CarZone.Models;
+
+// Equipment that a car can have, for example GPS. Table: Features.
+public class Feature
+{
+    public int FeatureId { get; set; }
+    public string Name { get; set; } = "";
+
+    public List<CarFeature> CarFeatures { get; set; } = new();
+}

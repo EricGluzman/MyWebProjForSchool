@@ -1,0 +1,61 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* ---------- CarZone ---------- */
+.hero {
+  background: linear-gradient(135deg, #e7f1ff, #f8f9fa);
+  border-radius: 1rem;
+}
+
+.car-card .card-img-top {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.car-card:hover {
+  transform: translateY(-2px);
+  transition: transform .15s;
+}
+
+.details-img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.thumb {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.price {
+  color: #0d6efd;
+}

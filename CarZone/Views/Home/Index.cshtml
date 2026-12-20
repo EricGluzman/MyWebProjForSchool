@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero text-center py-5 mb-4">
+    <h1 class="display-5 fw-bold">CarZone</h1>
+    <p class="lead mb-4">Rent or buy a car from Toyota, Hyundai, Kia, Mazda, Tesla and more - all in one place.</p>
+    <a class="btn btn-primary btn-lg" asp-controller="Cars" asp-action="Index">Browse cars</a>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a class="btn btn-outline-primary btn-lg ms-2" asp-controller="Account" asp-action="Register">Create an account</a>
+    }
+</div>

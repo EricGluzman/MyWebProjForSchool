@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+  <rect width="400" height="250" fill="#e9ecef"/>
+  <g fill="#adb5bd">
+    <path d="M70 160 L95 110 Q102 97 118 97 L272 97 Q290 97 300 110 L330 150 L345 155 Q352 158 352 166 L352 180 L48 180 L48 168 Q48 160 56 160 Z"/>
+    <path d="M122 108 L108 140 L192 140 L192 108 Z M204 108 L204 140 L295 140 L272 112 Q268 108 262 108 Z" fill="#dee2e6"/>
+    <circle cx="115" cy="180" r="24"/>
+    <circle cx="285" cy="180" r="24"/>
+  </g>
+  <circle cx="115" cy="180" r="10" fill="#e9ecef"/>
+  <circle cx="285" cy="180" r="10" fill="#e9ecef"/>
+  <text x="200" y="230" font-family="Arial, sans-serif" font-size="16" fill="#868e96" text-anchor="middle">No photo yet</text>
+</svg>

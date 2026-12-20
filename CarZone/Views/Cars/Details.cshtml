@@ -1,0 +1,96 @@
+@using CarZone.Models
+@model Car
+@{
+    ViewData["Title"] = Model.GetTitle();
+    var rentalCar = Model as RentalCar;   // null if this is a car for sale
+    var saleCar = Model as SaleCar;       // null if this is a car for rent
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Cars</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.GetTitle()</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <img src="@Model.GetMainImageUrl()" class="img-fluid rounded border w-100 details-img" alt="@Model.GetTitle()" />
+        @if (Model.Images.Count > 1)
+        {
+            <div class="d-flex gap-2 mt-2">
+                @foreach (var img in Model.Images)
+                {
+                    <img src="@img.Url" class="rounded border thumb" alt="Photo of @Model.GetTitle()" />
+                }
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <h1 class="h2">@Model.GetTitle()</h1>
+        <p class="mb-2">
+            @if (rentalCar != null)
+            {
+                <span class="badge bg-info text-dark">For rent</span>
+            }
+            else
+            {
+                <span class="badge bg-success">For sale</span>
+            }
+            <span class="badge bg-success-subtle text-success-emphasis border">Available</span>
+        </p>
+        <p class="display-6 fw-bold">@Model.GetPriceLabel()</p>
+        @if (rentalCar != null)
+        {
+            <p class="text-muted small">10% off for rentals of 7 days or more.</p>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p>@Model.Description</p>
+        }
+
+        <h2 class="h5 mt-4">Specifications</h2>
+        <table class="table table-sm">
+            <tbody>
+                <tr><th>Brand</th><td>@Model.Model.Brand.Name (@Model.Model.Brand.Country)</td></tr>
+                <tr><th>Model</th><td>@Model.Model.Name</td></tr>
+                <tr><th>Year</th><td>@Model.Year</td></tr>
+                <tr><th>Type</th><td>@Model.Model.CarType</td></tr>
+                <tr><th>Seats</th><td>@Model.Model.Seats</td></tr>
+                <tr><th>Fuel</th><td>@Model.FuelType</td></tr>
+                <tr><th>Gearbox</th><td>@Model.Transmission</td></tr>
+                <tr><th>Mileage</th><td>@Model.Mileage.ToString("N0") km</td></tr>
+                <tr><th>Color</th><td>@Model.Color</td></tr>
+            </tbody>
+        </table>
+
+        <h2 class="h5 mt-4">Features</h2>
+        @if (Model.CarFeatures.Count == 0)
+        {
+            <p class="text-muted">No special features.</p>
+        }
+        else
+        {
+            <ul class="list-inline">
+                @foreach (var cf in Model.CarFeatures.OrderBy(cf => cf.Feature.Name))
+                {
+                    <li class="list-inline-item badge rounded-pill bg-secondary-subtle text-secondary-emphasis border mb-1">@cf.Feature.Name</li>
+                }
+            </ul>
+        }
+
+        @* The rental form (feature 5) and the purchase request (feature 11) come in later steps. *@
+        <div class="alert alert-light border mt-4 mb-0">
+            @if (rentalCar != null)
+            {
+                <text>Renting online is coming soon.</text>
+            }
+            else
+            {
+                <text>Purchase requests are coming soon.</text>
+            }
+        </div>
+    </div>
+</div>
